@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% from 'form.html' import inputs with context %}{% block main %}<h1>{{ 'Изменить предложение' if key else 'Новое предложение' }}</h1><form method="post">{{ inputs(fields,values,errors) }}<button>Сохранить</button> <a href="/">Отмена</a></form>{% endblock %}

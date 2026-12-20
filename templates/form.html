@@ -1,0 +1,5 @@
+{% macro token() %}<input type="hidden" name="token" value="{{ session.token }}">{% endmacro %}
+{% macro inputs(fields,values,errors) %}
+{{ token() }}<div class="fields">{% for k,label in fields.items() %}<label for="{{ k }}">{{ label }}
+<input id="{{ k }}" name="{{ k }}" value="{{ values.get(k,'') }}" required {% if k not in ['bank','name'] %}inputmode="{{ 'numeric' if k in ['months','first','last'] else 'decimal' }}"{% endif %} {% if errors.get(k) %}aria-invalid="true" aria-describedby="error-{{ k }}"{% endif %}>
+{% if errors.get(k) %}<small id="error-{{ k }}">{{ errors[k] }}</small>{% endif %}</label>{% endfor %}</div>{% endmacro %}

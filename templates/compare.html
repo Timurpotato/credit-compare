@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from 'form.html' import inputs with context %}{% block main %}<h1>Сравнение кредитов</h1><form method="post">{{ inputs(fields,values,errors) }}<button>Рассчитать</button></form>
+<h2>Сохранённые сравнения</h2>{% if history %}<ul>{% for s in history %}<li><a href="/comparison/{{ s.id }}">Расчёт № {{ s.id }} · {{ s.amount|money }} ₽ на {{ s.months }} мес.</a></li>{% endfor %}</ul>{% else %}<p>Пока нет сохранённых сравнений.</p>{% endif %}{% endblock %}

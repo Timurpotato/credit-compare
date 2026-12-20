@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% from 'form.html' import token with context %}{% block main %}<h1>Удалить предложение?</h1><p>{{ row.bank }} · {{ row.name }}</p><p>Предложение исчезнет из каталога. Сохранённые расчёты останутся доступны.</p><form method="post">{{ token() }}<button>Подтвердить удаление</button> <a href="/">Отмена</a></form>{% endblock %}
